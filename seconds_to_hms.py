@@ -21,3 +21,7 @@ def seconds_to_hms(seconds):
 print(seconds_to_hms(3661))
 print(seconds_to_hms(59))
 print(seconds_to_hms(0))
+print(seconds_to_hms(86399))
+print(seconds_to_hms(90000))
+print(seconds_to_hms(-100))
+print(seconds_to_hms("50000"))
