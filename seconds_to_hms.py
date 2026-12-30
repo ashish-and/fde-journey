@@ -8,10 +8,12 @@ def seconds_to_hms(seconds):
     Returns:
         string: in hh:mm:ss format where hh is hours, mm is minutes, and ss is seconds.
     """
+    if type(seconds) is not int:
+            raise TypeError("Seconds must be an integer.")
+    
     if seconds < 0:
         raise ValueError("Seconds cannot be negative.")
-    if type(seconds) is not int:
-        raise TypeError("Seconds must be an integer.")
+    
     
     hh = seconds // 3600
     mm = (seconds % 3600) // 60
@@ -23,5 +25,9 @@ print(seconds_to_hms(59))
 print(seconds_to_hms(0))
 print(seconds_to_hms(86399))
 print(seconds_to_hms(90000))
+try:
+     print(seconds_to_hms(-100))
+except  ValueError as e:
+     print(e)
 print(seconds_to_hms(-100))
 print(seconds_to_hms("50000"))
